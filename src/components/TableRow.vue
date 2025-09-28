@@ -11,7 +11,7 @@
 
 <template>
      <tr class="trow" >
-        <td>{{ data.amount }}</td>
+        <td>{{ data.amount.toLocaleString() }}</td>
         <td>{{ formatTimestamp(data.datetime) }}</td>
         <td>{{ data.remark }}</td>
     </tr>
@@ -26,6 +26,7 @@
         border: 1px solid var(--light);
         color: var(--light);
         padding-block: 8px;
+        font-size: 12px;
     }
 
     .trow  td:first-of-type{
@@ -39,4 +40,7 @@
     .trow:last-of-type td{
         border-bottom: none;
     }
+
+    
+
 </style>

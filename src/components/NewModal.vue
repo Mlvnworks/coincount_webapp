@@ -1,6 +1,6 @@
 <script setup>
     import { ref,  defineProps } from 'vue';
-
+    import { setModalState, newTransaction } from '@/system';
    
     const amount = ref('');
     const remark = ref('');
@@ -22,7 +22,7 @@
 <template>
     <section id="new-modal" >
         <div>
-            <button class="btn btn-outline-light" id="close" @click="onClose(false)"><i class="bi bi-x"></i></button>
+            <button class="btn btn-outline-light" id="close" @click="setModalState(false)"><i class="bi bi-x"></i></button>
             <form action="" @submit="(e) => e.preventDefault()">
                 <div class="input">
                     <label for="">Amount</label>
@@ -33,10 +33,10 @@
                     <input type="text" id="" v-model="remark" placeholder="Enter remark">
                 </div>
                 <div id="action-group">
-                    <button id="get-btn" type="button" @click="onAdd('get', amount, remark)">
+                    <button id="get-btn" type="button" @click="newTransaction('get', amount, remark)">
                         GET
                     </button>
-                    <button id="add-btn" type="button" @click="onAdd('add', amount, remark)">
+                    <button id="add-btn" type="button" @click="newTransaction('add', amount, remark)">
                         ADD
                     </button>
                 </div>
